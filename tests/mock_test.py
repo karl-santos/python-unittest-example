@@ -12,3 +12,11 @@ class RandomTest(unittest.TestCase):
     def test_Random(self, random_mock):
         random_mock.return_value = 'aaa'
         self.assertEqual(src.myFunction.Random(2), '2aaa')
+
+
+    # ADDED FOR WEEK 3 activity
+    @mock.patch('os.urandom')
+    def test_Random_fail(self, random_mock):
+        random_mock.return_value = 'bbb'
+        # This will fail - expecting wrong value
+        self.assertEqual(src.myFunction.Random(3), '3aaa')  # Should be '3bbb'
